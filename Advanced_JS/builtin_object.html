@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Built-in Objects Demo</title>
+</head>
+<body>
+
+<h2>String, Date, Array, Boolean Demo</h2>
+<p id="output"></p>
+
+<script>
+
+// STRING 
+let text = "Hello JavaScript";
+
+let strResult = "";
+strResult += "Original String: " + text + "<br>";
+strResult += "Length: " + text.length + "<br>";
+strResult += "Uppercase: " + text.toUpperCase() + "<br>";
+strResult += "Substring (0-5): " + text.substring(0,5) + "<br>";
+strResult += "Replace: " + text.replace("JavaScript", "JS") + "<br>";
+
+
+//DATE
+let today = new Date();
+
+let dateResult = "";
+dateResult += "<br><b>Date Info:</b><br>";
+dateResult += "Current Date: " + today + "<br>";
+dateResult += "Year: " + today.getFullYear() + "<br>";
+dateResult += "Month: " + (today.getMonth()+1) + "<br>";
+dateResult += "Day: " + today.getDate() + "<br>";
+
+
+// ARRAY 
+let numbers = [10, 20, 30, 40];
+
+let arrayResult = "";
+arrayResult += "<br><b>Array Operations:</b><br>";
+arrayResult += "Original Array: " + numbers + "<br>";
+
+// Add element
+numbers.push(50);
+arrayResult += "After Push: " + numbers + "<br>";
+
+// Remove element
+numbers.pop();
+arrayResult += "After Pop: " + numbers + "<br>";
+
+// Map (multiply each by 2)
+let doubled = numbers.map(num => num * 2);
+arrayResult += "Doubled Array: " + doubled + "<br>";
+
+// Reduce (sum)
+let sum = numbers.reduce((a, b) => a + b, 0);
+arrayResult += "Sum: " + sum + "<br>";
+
+
+// Boolean
+let isStudent = true;
+
+let boolResult = "";
+boolResult += "<br><b>Boolean Check:</b><br>";
+boolResult += "Is Student: " + isStudent + "<br>";
+
+if (sum > 50) {
+    boolResult += "Sum is greater than 50<br>";
+} else {
+    boolResult += "Sum is less than or equal to 50<br>";
+}
+
+
+// FINAL OUTPUT 
+document.getElementById("output").innerHTML =
+    strResult + dateResult + arrayResult + boolResult;
+
+</script>
+
+</body>
+</html>

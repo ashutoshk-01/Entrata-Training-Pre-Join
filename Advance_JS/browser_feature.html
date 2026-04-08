@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Features Demo</title>
+    <style>
+        body { font-family: Arial; }
+        button { margin: 5px; padding: 8px; }
+    </style>
+</head>
+<body>
+
+<h1>Browser, Cookies, Timing Demo</h1>
+
+<h3>Enter Your Name</h3>
+<input type="text" id="username">
+<button onclick="saveCookie()">Save Name (Cookie)</button>
+<button onclick="getCookie()">Get Name</button>
+<button onclick="deleteCookie()">Delete Name</button>
+
+<hr>
+
+<h3>Timing Functions</h3>
+<button onclick="startClock()">Start Clock</button>
+<button onclick="stopClock()">Stop Clock</button>
+
+<p id="clock"></p>
+
+<hr>
+
+<h3>Browser Information</h3>
+<button onclick="showBrowserInfo()">Show Info</button>
+
+<hr>
+
+<h2>Output</h2>
+<div id="output"></div>
+
+<script>
+
+// COOKIES
+
+// Set Cookie
+function saveCookie() {
+    let name = document.getElementById("username").value;
+    document.cookie = "username=" + name + "; path=/";
+    alert("Cookie Saved!");
+}
+
+// Get Cookie
+function getCookie() {
+    let cookies = document.cookie.split(";");
+    let result = "";
+
+    for (let c of cookies) {
+        let [key, value] = c.trim().split("=");
+        if (key === "username") {
+            result = value;
+        }
+    }
+
+    document.getElementById("output").innerHTML = "Stored Name: " + result;
+}
+
+// Delete Cookie
+function deleteCookie() {
+    document.cookie = "username=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    alert("Cookie Deleted!");
+}
+
+
+// TIMING 
+
+let interval;
+
+function startClock() {
+    interval = setInterval(function() {
+        let now = new Date();
+        document.getElementById("clock").innerHTML = now.toLocaleTimeString();
+    }, 1000);
+
+    console.log("Clock Started");
+}
+
+function stopClock() {
+    clearInterval(interval);
+    console.log("Clock Stopped");
+}
+
+
+//  BROWSER OBJECT
+
+function showBrowserInfo() {
+    let info = "";
+
+    info += "<h3>Browser Info</h3>";
+    info += "User Agent: " + navigator.userAgent + "<br>";
+    info += "Platform: " + navigator.platform + "<br>";
+    info += "Language: " + navigator.language + "<br>";
+    info += "Online Status: " + navigator.onLine + "<br>";
+
+    // Window info
+    info += "<h3>Window Info</h3>";
+    info += "Width: " + window.innerWidth + "<br>";
+    info += "Height: " + window.innerHeight + "<br>";
+
+    document.getElementById("output").innerHTML = info;
+
+    console.log("Browser Info Displayed");
+}
+
+
+// DEV TOOLS DEMO 
+// These logs help in Developer Tools (Console)
+console.log("Page Loaded Successfully");
+console.warn("This is a warning message");
+console.error("This is an error message");
+
+</script>
+
+</body>
+</html>

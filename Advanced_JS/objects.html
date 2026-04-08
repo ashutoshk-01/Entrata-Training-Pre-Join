@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Objects Demo</title>
+</head>
+<body>
+
+<h2>JavaScript Objects Demo</h2>
+<p id="output"></p>
+
+<script>
+// 1. Creating Object
+let student = {
+    name: "Ashutosh",
+    age: 21,
+    course: "B.Tech IT",
+
+    // Method inside object
+    greet: function() {
+        return "Hello, my name is " + this.name;
+    },
+
+    // Nested object
+    address: {
+        city: "Pune",
+        state: "Maharashtra"
+    }
+};
+
+// 2. Accessing Properties
+let result = "";
+result += "Name: " + student.name + "<br>";
+result += "Age: " + student["age"] + "<br>";
+
+// 3. Calling Method
+result += student.greet() + "<br>";
+
+// 4. Accessing Nested Object
+result += "City: " + student.address.city + "<br>";
+
+// 5. Adding new property
+student.email = "ashu@gmail.com";
+result += "Email: " + student.email + "<br>";
+
+// 6. Loop through object
+result += "<br><b>All Properties:</b><br>";
+for (let key in student) {
+    if (typeof student[key] !== "object" && typeof student[key] !== "function") {
+        result += key + " : " + student[key] + "<br>";
+    }
+}
+
+// 7. Object Functions
+result += "<br><b>Keys:</b> " + Object.keys(student) + "<br>";
+result += "<b>Values:</b> " + Object.values(student) + "<br>";
+
+document.getElementById("output").innerHTML = result;
+</script>
+
+</body>
+</html>

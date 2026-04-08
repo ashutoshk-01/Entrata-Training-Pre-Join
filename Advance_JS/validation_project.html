@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validation Project (Math + RegEx)</title>
+    <style>
+        body { font-family: Arial; }
+        input { margin: 5px 0; padding: 5px; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+
+<h1>User Registration Form</h1>
+
+Name: <input type="text" id="name"><br>
+Email: <input type="text" id="email"><br>
+Password: <input type="password" id="password"><br>
+Phone: <input type="text" id="phone"><br>
+Age: <input type="number" id="age"><br>
+
+<button onclick="validateForm()">Submit</button>
+
+<hr>
+
+<h2>Output</h2>
+<div id="output"></div>
+
+<script>
+
+function validateForm() {
+
+    let output = "";
+    let isValid = true;
+
+    // Get values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let age = document.getElementById("age").value;
+
+    output += "<h3>Validation Results</h3>";
+
+    //  NAME VALIDATION 
+    let namePattern = /^[A-Za-z ]{3,}$/;
+
+    if (!namePattern.test(name)) {
+        output += "<span class='error'>Invalid Name (Only letters, min 3 chars)</span><br>";
+        isValid = false;
+    } else {
+        output += "<span class='success'>Valid Name</span><br>";
+    }
+
+    // EMAIL VALIDATION 
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        output += "<span class='error'>Invalid Email</span><br>";
+        isValid = false;
+    } else {
+        output += "<span class='success'>Valid Email</span><br>";
+    }
+
+    //  PASSWORD VALIDATION 
+    // At least 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char
+    let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+        output += "<span class='error'>Weak Password</span><br>";
+        isValid = false;
+    } else {
+        output += "<span class='success'>Strong Password</span><br>";
+    }
+
+    // PHONE VALIDATION 
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (!phonePattern.test(phone)) {
+        output += "<span class='error'>Invalid Phone (10 digits required)</span><br>";
+        isValid = false;
+    } else {
+        output += "<span class='success'>Valid Phone</span><br>";
+    }
+
+    // AGE VALIDATION 
+    if (age < 18 || age > 60) {
+        output += "<span class='error'>Age must be between 18 and 60</span><br>";
+        isValid = false;
+    } else {
+        output += "<span class='success'>Valid Age</span><br>";
+    }
+
+    //MATH OPERATIONS
+    output += "<h3>Math Operations</h3>";
+
+    let randomNum = Math.random(); // 0 to 1
+    let randomInt = Math.floor(Math.random() * 100) + 1; // 1 to 100
+
+    output += "Random Decimal: " + randomNum + "<br>";
+    output += "Random Integer (1-100): " + randomInt + "<br>";
+
+    let number = 25.678;
+
+    output += "Original Number: " + number + "<br>";
+    output += "Rounded: " + Math.round(number) + "<br>";
+    output += "Floor: " + Math.floor(number) + "<br>";
+    output += "Ceil: " + Math.ceil(number) + "<br>";
+    output += "Square Root: " + Math.sqrt(number) + "<br>";
+    output += "Power (2^3): " + Math.pow(2,3) + "<br>";
+
+    // FINAL RESULT
+    output += "<h3>Final Status</h3>";
+
+    if (isValid) {
+        output += "<span class='success'>Form Submitted Successfully</span>";
+    } else {
+        output += "<span class='error'>Form Submission Failed</span>";
+    }
+
+    document.getElementById("output").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>
